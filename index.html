@@ -32,7 +32,7 @@ a{color:var(--cy)}
 .mut{color:var(--tx2)}.dim{color:var(--tx3)}.mono{font-family:var(--mono)}.small{font-size:13px}
 .okc{color:var(--ok)}.ambc{color:var(--amb)}.redc{color:var(--red)}.cyc{color:var(--cy)}
 .card{position:relative;background:linear-gradient(180deg,var(--pn2),var(--pn));border:1px solid var(--ln);border-radius:12px;padding:14px;margin:0 0 12px}
-.card::before{content:"";position:absolute;inset:-1px;border-radius:12px;pointer-events:none;background:linear-gradient(var(--ok),var(--ok)) top left/14px 2px no-repeat,linear-gradient(var(--ok),var(--ok)) top left/2px 14px no-repeat,linear-gradient(var(--ok),var(--ok)) bottom right/14px 2px no-repeat,linear-gradient(var(--ok),var(--ok)) bottom right/2px 14px no-repeat;opacity:.5}
+.card::before{content:"";position:absolute;top:-1px;right:-1px;bottom:-1px;left:-1px;border-radius:12px;pointer-events:none;background:linear-gradient(var(--ok),var(--ok)) top left/14px 2px no-repeat,linear-gradient(var(--ok),var(--ok)) top left/2px 14px no-repeat,linear-gradient(var(--ok),var(--ok)) bottom right/14px 2px no-repeat,linear-gradient(var(--ok),var(--ok)) bottom right/2px 14px no-repeat;opacity:.5}
 .card.warn{border-color:#6a4c0a;background:linear-gradient(180deg,#22190a,#140f06)}
 .card.stop{border-color:#8a2020;background:linear-gradient(180deg,#2a0c0c,#160707)}
 .card.info{border-color:#1d5466;background:linear-gradient(180deg,#0d2129,#0a1519)}
@@ -47,6 +47,7 @@ a{color:var(--cy)}
 .btn.sm{min-height:42px;padding:6px 12px;font-size:14px}
 .btn.wide{width:100%}
 .btn[disabled]{opacity:.38;pointer-events:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row>.btn{flex:1 1 0;min-width:120px}
 .rsb{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
@@ -102,17 +103,17 @@ input[type=range]{width:100%;accent-color:var(--ok);height:34px}
 .badge{display:inline-block;padding:4px 9px;border-radius:7px;font:700 12px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;border:1px solid}
 .badge.solo{color:var(--ok);border-color:#1f7a47;background:#0c3320}.badge.sup{color:var(--amb);border-color:#8a6312;background:#3a2a06}.badge.obs{color:#ff8a8a;border-color:#a33;background:#3d0f0f}.badge.qp{color:#fff;border-color:#ff4545;background:#7a1010}.badge.hold{color:#dcf6ff;border-color:#2b97b8;background:#0c3442}
 /* sheet */
-#sheet{position:fixed;inset:0;z-index:80;display:none}
+#sheet{position:fixed;top:0;right:0;bottom:0;left:0;z-index:80;display:none}
 #sheet.on{display:block}
-.sh-bg{position:absolute;inset:0;background:rgba(0,0,0,.66)}
+.sh-bg{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.66)}
 .sh-card{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:#0f1612;border-top:2px solid var(--ok);border-radius:16px 16px 0 0;padding:16px 16px calc(18px + var(--sb));max-width:780px;margin:0 auto;-webkit-overflow-scrolling:touch}
 .sh-card.wide{max-width:1000px}
 #toast{position:fixed;left:50%;bottom:calc(22px + var(--sb));transform:translateX(-50%) translateY(140%);z-index:90;max-width:min(92vw,560px);padding:12px 16px;border-radius:12px;background:#0f1a13;border:1px solid var(--ok);color:var(--tx);font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .25s;pointer-events:none}
 #toast.on{transform:translateX(-50%) translateY(0)}#toast.amb{border-color:var(--amb)}#toast.red{border-color:var(--red);background:#200a0a}
 /* scan + demo full-screen */
-.scan,.demo{position:absolute;inset:0;width:100%;height:100%;min-height:320px;background:#000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-.scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-.scan canvas,.demo canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.scan,.demo{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;min-height:320px;background:#000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.scan video{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:contain;background:#000}
+.scan canvas,.demo canvas{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block;touch-action:none}
 .hud-top{position:absolute;top:8px;left:8px;right:78px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none;z-index:2}
 .hud-side{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:6px;z-index:4}
 .hb{width:62px;min-height:54px;border-radius:12px;border:1px solid rgba(120,255,180,.35);background:rgba(6,12,9,.74);color:#dfffe9;font:700 17px/1 var(--mono);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 2px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
@@ -123,13 +124,15 @@ input[type=range]{width:100%;accent-color:var(--ok);height:34px}
 .hud-bot{position:absolute;left:8px;right:8px;bottom:calc(10px + var(--sb));display:flex;gap:8px;z-index:4}
 .hud-bot .btn{flex:1;min-height:60px;background:rgba(10,20,14,.86);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-size:15px;padding:6px}
 .hud-bot .btn.ok{background:rgba(15,74,42,.92)}.hud-bot .btn.red{background:rgba(77,18,18,.92)}.hud-bot .btn.amb{background:rgba(74,52,7,.92)}
-.hud-tool{position:absolute;left:8px;right:8px;bottom:calc(80px + var(--sb));z-index:4;background:rgba(6,12,9,.88);border:1px solid var(--ln2);border-radius:12px;padding:10px;max-height:46vh;overflow:auto;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.hud-tool{position:absolute;left:8px;right:8px;bottom:calc(80px + var(--sb));z-index:4;background:rgba(6,12,9,.88);border:1px solid var(--ln2);border-radius:12px;padding:10px;max-height:38vh;overflow:auto;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .hud-tool:empty{display:none}
 .hud-msg{position:absolute;left:50%;top:16%;transform:translateX(-50%);z-index:3;max-width:84%;text-align:center;font:700 13px/1.3 var(--mono);color:#ffe2a0;background:rgba(40,28,4,.82);border:1px solid #8a6312;border-radius:8px;padding:6px 10px;pointer-events:none}
 .hud-msg:empty{display:none}
-.scan-fail{position:absolute;inset:0;z-index:5;overflow:auto;padding:70px 16px 20px;background:rgba(5,8,6,.96)}
+.camtap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5}
+.camtips{font-size:13.5px;color:var(--tx2);margin:6px 0 10px;padding-left:18px}.camtips li{margin:3px 0}
+.scan-fail{position:absolute;top:0;right:0;bottom:0;left:0;z-index:5;overflow:auto;padding:70px 16px 20px;background:rgba(5,8,6,.96)}
 .demo .dm-stats{position:absolute;top:8px;left:8px;right:80px;z-index:3;background:rgba(6,12,9,.72);border:1px solid rgba(120,255,180,.25);border-radius:10px;padding:7px 9px;pointer-events:none;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-.dm-count{font:700 14px/1.3 var(--mono);color:#e6fff0}.dm-count .n{color:var(--red)}.dm-count .o{color:var(--ok)}
+.dm-count{font:700 13px/1.3 var(--mono);color:#e6fff0}.dm-count .n{color:var(--red)}.dm-count .o{color:var(--ok)}
 .dm-obj{font:600 12.5px/1.3 var(--sans);color:#bfe8cf;margin-top:5px}
 .dm-read{font:600 10.5px/1.3 var(--mono);color:#8fb59d;margin-top:4px}
 .dm-chip{position:absolute;left:8px;z-index:3;pointer-events:none}
@@ -143,7 +146,7 @@ input[type=range]{width:100%;accent-color:var(--ok);height:34px}
 .hold.back{min-height:46px}
 .dm-msg{position:absolute;left:50%;top:58%;transform:translateX(-50%);z-index:3;font:700 13px/1.3 var(--mono);color:#ffe2a0;background:rgba(40,28,4,.82);border:1px solid #8a6312;border-radius:8px;padding:6px 10px;pointer-events:none;text-align:center;max-width:80%}
 .dm-msg:empty{display:none}
-.dm-over{position:absolute;inset:0;z-index:6;overflow:auto;background:rgba(4,7,5,.93);padding:16px 16px calc(24px + var(--sb));-webkit-overflow-scrolling:touch}
+.dm-over{position:absolute;top:0;right:0;bottom:0;left:0;z-index:6;overflow:auto;background:rgba(4,7,5,.93);padding:16px 16px calc(24px + var(--sb));-webkit-overflow-scrolling:touch}
 .dm-over .inner{max-width:640px;margin:0 auto}
 .dm-more{position:absolute;right:78px;top:8px;z-index:5;display:flex;flex-direction:column;gap:6px;background:rgba(6,12,9,.92);border:1px solid var(--ln2);border-radius:12px;padding:8px}
 .dm-more .btn{min-height:46px;justify-content:flex-start}
@@ -207,7 +210,7 @@ input[type=range]{width:100%;accent-color:var(--ok);height:34px}
    FieldEye PWR — visual inspection assistant (single-file build)
    Everything runs on this device. No uploads. Assistant only.
    ===================================================================== */
-const APP_VERSION = '1.0.1'; /* info reviewed 2026-12-12 */
+const APP_VERSION = '1.0.2'; /* info reviewed 2026-12-12 */
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -517,7 +520,7 @@ const DEFECTS = [
 const defName = id => (DEFECTS.find(d => d.id === id) || {n:id}).n;
 const defTool = id => (DEFECTS.find(d => d.id === id) || {tool:''}).tool;
 const SEV = {monitor:{n:'Monitor', c:'cy'}, soon:{n:'Fix soon', c:'amb'}, stop:{n:'Stop — escalate', c:'red'}};
-const SRC = {manual:'Technician', heuristic:'Heuristic (edge/colour)', generic:'Generic detector', teach:'Teach-mode count', 'demo-sim':'Simulated demo', checklist:'Checklist'};
+const SRC = {manual:'Technician', heuristic:'Heuristic (edge/colour)', generic:'Generic detector', teach:'Teach-mode count', 'demo-sim':'Simulated demo', checklist:'Checklist', glasses:'Meta glasses photo'};
 
 /* ---------- home ---------- */
 SCREENS.home = {
@@ -530,12 +533,12 @@ SCREENS.home = {
 <div class="hero"><div class="mono okc small">FIELD SERVICE · DATA-CENTER POWER</div>
 <h1>Visual inspection assistant</h1>
 <p class="mut" style="margin-bottom:2px">Switchgear · UPS · PDU · batteries · breakers. Offline, on this phone only.</p></div>
-<button class="btn big ok" data-a="quickCam" style="margin:8px 0 2px">&#128247; Open phone camera now</button>
+<button class="btn big ok" data-a="liveCam" style="margin:8px 0 2px">&#128247; Open live camera — HUD view</button>
 <div class="menulbl">Main menu — tap one</div>
 ${insp.map(r => `<button class="resume" data-a="go" data-to="insp" data-id="${r.id}"><span class="chip amb">Resume</span><span><b>Inspection: ${esc(eqName(r.equip))}${r.job ? ' · job ' + esc(r.job) : ''}</b><small>${(r.findings || []).length} findings · started ${esc(fmtDT(r.created))}</small></span></button>`).join('')}
 ${jobs.map(j => `<button class="resume" data-a="go" data-to="run" data-id="${j.id}"><span class="chip amb">Resume</span><span><b>Job: ${esc(packTitle(j.pack))}</b><small>Step ${Math.min(j.step + 1, j.steps.length)} of ${j.steps.length} · saved ${esc(fmtT(j.updated))}</small></span></button>`).join('')}
 <div class="tiles">
- <button class="tile tile-main" data-a="go" data-to="setup"><i>01 · START</i><b>Camera scan — start inspection</b><small>Live camera HUD or phone camera, checklist, findings, report</small></button>
+ <button class="tile tile-main" data-a="go" data-to="setup"><i>01 · START</i><b>Camera scan — start inspection</b><small>Live camera view with HUD, checklist, findings, report</small></button>
  <button class="tile tile-dem" data-a="go" data-to="demo"><i>02 · 3D DEMO</i><b>Demo mode</b><small>Tilt-to-look 3D electrical room — no camera needed</small></button>
  <button class="tile work" data-a="go" data-to="work"><i>03 · WORK</i><b>Work mode</b><small>Installs & maintenance, one step at a time</small></button>
  <button class="tile" data-a="go" data-to="reports"><i>04</i><b>Reports</b><small>${nRep} saved on this phone</small></button>
@@ -568,7 +571,7 @@ SCREENS.setup = {
 <input id="suTech" type="text" autocomplete="name" value="${esc(S.tech)}" placeholder="Your name">
 <label>Date / time</label><div class="mono">${esc(fmtDT(Date.now()))} <span class="dim">(automatic)</span></div>
 <div style="height:14px"></div>
-<button class="btn big ok" data-a="startInsp">Start inspection</button></div>
+<button class="btn big ok" data-a="startInsp">Start inspection — open live camera</button></div>
 <div class="card warn"><b>Before you start</b><p class="small mut" style="margin:6px 0 0">This is a visual assistant. It never says equipment is safe to energize, and it can't measure torque, voltage, current, insulation or temperature. Stay outside energized equipment and follow your site's procedure.</p></div>`;
   }
 };
@@ -576,7 +579,7 @@ A.pickEq = el => { SETUP.equip = el.dataset.v; $$('.eqgrid .opt').forEach(b => b
 A.startInsp = () => {
   const tech = $('#suTech').value.trim(); if (tech) { S.tech = tech; saveS(); }
   const r = {id: uid('in'), kind:'inspection', created: Date.now(), equip: SETUP.equip, site: $('#suSite').value.trim(), job: $('#suJob').value.trim(), tech, findings: [], checklist: {}, signed: false, signName: tech, privacyAck: false};
-  Reports.put(r); go('insp', {id: r.id}, {replace: true});
+  Reports.put(r); go('insp', {id: r.id}, {replace: true}); go('scan', {id: r.id});
 };
 
 /* ---------- device page ---------- */
@@ -764,7 +767,7 @@ ${list.map(x => `<div class="fnd"><div class="fb"><span class="chip cy">${esc(x.
 <label>Title</label><input id="manName" type="text" placeholder="e.g. Siemens GM-SG-AR instruction manual rev …">
 <label>Link (https://…)</label><input id="manUrl" type="text" placeholder="https://">
 <div style="height:10px"></div><button class="btn ok wide" data-a="manAdd">Save manual</button>
-<p class="small mut">Saved on this phone only. Add Eaton, Schneider, ABB, Vertiv and others the same way.</p></div>`;
+<p class="small mut">Saved on this phone only. Add any other manual link you use the same way.</p></div>`;
   }
 };
 A.manQ = el => { MANQ = el.value; const y = window.scrollY; refresh(); const i = $('#manQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } window.scrollTo(0, y); };
@@ -817,8 +820,8 @@ A.glImport = () => {
       try {
         const data = await new Promise((res, rej) => { const rd = new FileReader(); rd.onload = () => res(rd.result); rd.onerror = rej; rd.readAsDataURL(f); });
         const small = await shrinkImg(data, 1600, 0.85);
-        const pid = uid('ph'); await PhotoDB.put(pid, small);
-        r.findings.push({id: uid('f'), type:'other', sev:'monitor', status:'suspected', src:'manual', note:'Meta glasses capture — review, pin and confirm/reject.', photoId:pid, created:Date.now()});
+        const pid = uid('ph'); await PhotoDB.put(pid, small); let pa = 4 / 3; try { const im = await loadImg(small); pa = im.width / im.height; } catch (e2) {}
+        r.findings.push({id: uid('f'), t: Date.now(), type:'other', sev:'monitor', status:'suspected', source:'glasses', conf:null, pin:null, pa, note:'Meta glasses capture — review, pin and confirm/reject.', photoId:pid});
       } catch (e) {}
     }
     if (!r.findings.length) { toast('Could not read those photos', 'red'); return; }
@@ -828,19 +831,12 @@ A.glImport = () => {
 };
 
 
-/* ---------- quick phone camera ---------- */
-A.quickCam = async () => {
-  const d = await pickPhoto(); if (!d) return;
-  try {
-    const small = await shrinkImg(d, 1600, 0.85);
-    const im = await loadImg(small);
-    const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
-    c.getContext('2d').drawImage(im, 0, 0);
-    const r = {id: uid('in'), kind:'inspection', created: Date.now(), equip:'general', site:'', job:'', tech:S.tech, findings:[], checklist:{}, signed:false, signName:S.tech, privacyAck:false};
-    Reports.put(r); go('scan', {id:r.id});
-    setTimeout(() => { if (typeof scFreeze === 'function') scFreeze(c); }, 60);
-  } catch (e) { toast('Could not open that camera photo', 'red'); }
+/* ---------- quick live camera (no setup) ---------- */
+A.liveCam = () => {
+  const r = {id: uid('in'), kind:'inspection', created: Date.now(), equip:'general', site:'', job:'Quick scan', tech:S.tech, findings:[], checklist:{}, signed:false, signName:S.tech, privacyAck:false};
+  Reports.put(r); go('insp', {id:r.id}); go('scan', {id:r.id});
 };
+A.quickCam = A.liveCam;
 
 
 /* =====================================================================
@@ -1041,7 +1037,7 @@ function hudBrackets(c, x, y, w, h, L, col, lw) {
 function hudTag(c, x, y, text, col, d, bg) {
   c.font = '700 ' + Math.round(11 * d) + 'px ui-monospace, Menlo, Consolas, monospace';
   const tw = c.measureText(text).width + 8 * d, th = 16 * d;
-  const tx = Math.max(2 * d, Math.min(x, c.canvas.width - tw - 2 * d)); let ty = y - th - 2 * d; if (ty < 2 * d) ty = y + 2 * d;
+  const tx = Math.max(2 * d, Math.min(x, c.canvas.width - tw - (c.__rm || 2 * d))); let ty = y - th - 2 * d; if (ty < 2 * d) ty = y + 2 * d;
   c.fillStyle = bg || 'rgba(0,0,0,.74)'; c.fillRect(tx, ty, tw, th); c.fillStyle = col; c.fillText(text, tx + 4 * d, ty + 12 * d);
 }
 
@@ -1102,7 +1098,7 @@ function heuristics(src, sw, sh) {
   const sx = sw / W, sy = sh / H;
   return {mean: sum / N, glare: sat / N, flags: flags.slice(0, 4).map(f => ({k: f.k, z: f.z, x: f.c.x0 * sx, y: f.c.y0 * sy, w: (f.c.x1 - f.c.x0) * sx, h: (f.c.y1 - f.c.y0) * sy}))};
 }
-const HEUR_LBL = {rust:['RUST-COLOURED AREA · CORROSION?', 'corrosion'], dark:['DARK SPOT · HOLE / BURN?', 'missing_fastener'], edge:['EDGE / CONTRAST ANOMALY · LOOK CLOSER', 'other']};
+const HEUR_LBL = {rust:['RUST COLOUR · CORROSION?', 'corrosion'], dark:['DARK SPOT · HOLE/BURN?', 'missing_fastener'], edge:['EDGE ANOMALY · LOOK CLOSER', 'other']};
 
 /* ---- teach mode: normalized cross-correlation template count + row-gap check ---- */
 function nccMatch(G, W, H, ex, T, thr) {
@@ -1157,9 +1153,9 @@ function rowGaps(pts) {
 SCREENS.scan = {
   full: true, title: 'Live Scan',
   html() {
-    return `<div class="scan" id="scan"><video id="scVid" playsinline muted autoplay></video><canvas id="scCv"></canvas>
+    return `<div class="scan" id="scan"><video id="scVid" playsinline webkit-playsinline muted autoplay></video><canvas id="scCv"></canvas>
 <div class="hud-top"><span class="chip amb" id="scMode">Heuristic checks only — not a trained model</span><span class="chip ok mono" id="scFps">HUD -- fps</span></div>
-<div class="hud-side"><button class="hb" data-a="scClose">&#10005;<small>Close</small></button><button class="hb" data-a="scTorch" id="scTorchB">&#9788;<small>Torch</small></button><button class="hb" data-a="scCoco" id="scCocoB">AI<small>Detector</small></button><button class="hb on" data-a="scHeur" id="scHeurB">&#8767;<small>Anomaly</small></button><button class="hb" data-a="toggleMute">&#9834;<small>Sound</small></button><button class="hb" data-a="scHelp">?<small>Help</small></button></div>
+<div class="hud-side"><button class="hb" data-a="scClose">&#10005;<small>Close</small></button><button class="hb" data-a="scTorch" id="scTorchB">&#9788;<small>Torch</small></button><button class="hb" data-a="scLens" id="scLensB" hidden>&#8635;<small>Lens</small></button><button class="hb" data-a="scCoco" id="scCocoB">AI<small>Detector</small></button><button class="hb on" data-a="scHeur" id="scHeurB">&#8767;<small>Anomaly</small></button><button class="hb" data-a="toggleMute">&#9834;<small>Sound</small></button><button class="hb" data-a="scHelp">?<small>Help</small></button></div>
 <div class="hud-msg" id="scMsg"></div><div class="hud-tool" id="scTool"></div><div class="hud-bot" id="scBot"></div><div class="scan-fail" id="scFail" hidden></div></div>`;
   },
   mount(p) { return scanMount(p); }
@@ -1168,37 +1164,80 @@ function scanMount(p) {
   const r = Reports.get(p.id); if (!r) { setTimeout(() => go('home', {}, {replace:true}), 0); return null; }
   SC = {rid: p.id, alive: true, vid: $('#scVid'), cv: $('#scCv'), frozen: null, mode: 'pin', heur: [], heurF: [], coco: [], cocoF: [], cocoOn: false, heurOn: true, teach: null, red: [], curRed: null, pins: [], fps: 0, fc: 0, ft: performance.now(), dc: 0, dt0: performance.now(), detRate: 0, torch: false, torchOK: false, stream: null, track: null, dpr: Math.min(window.devicePixelRatio || 1, 2), light: '', fit: null, ptr: null};
   SC.ctx = SC.cv.getContext('2d');
-  const rs = () => { if (!SC) return; const b = SC.cv.getBoundingClientRect(); SC.cv.width = Math.max(1, Math.round(b.width * SC.dpr)); SC.cv.height = Math.max(1, Math.round(b.height * SC.dpr)); };
-  rs(); window.addEventListener('resize', rs); SC.rs = rs;
+  const rs = () => {
+    if (!SC) return; let b = SC.cv.getBoundingClientRect();
+    if (b.width < 10 || b.height < 10) b = {width: window.innerWidth || 390, height: Math.max(320, (window.innerHeight || 700) - 50)};
+    SC.cv.width = Math.max(2, Math.round(b.width * SC.dpr)); SC.cv.height = Math.max(2, Math.round(b.height * SC.dpr)); SC.ctx.__rm = 80 * SC.dpr;
+  };
+  rs(); window.addEventListener('resize', rs); window.addEventListener('orientationchange', rs); SC.rs = rs; requestAnimationFrame(rs); setTimeout(rs, 350);
+  SC.vis = () => { if (!SC || document.hidden || SC.frozen) return; const tr = SC.track; if (!tr || tr.readyState === 'ended') startCam(); else if (SC.vid.paused) SC.vid.play().catch(() => {}); };
+  document.addEventListener('visibilitychange', SC.vis);
   SC.cv.addEventListener('pointerdown', scDown); SC.cv.addEventListener('pointermove', scMove); SC.cv.addEventListener('pointerup', scUp); SC.cv.addEventListener('pointercancel', scUp);
   startCam(); SC.raf = requestAnimationFrame(scDraw); SC.hInt = setInterval(scHeurTick, 380); scBot(); keepAwake(true);
   if (COCO.model) { SC.cocoOn = true; cocoLoop(); }
   return () => {
-    if (!SC) return; SC.alive = false; cancelAnimationFrame(SC.raf); clearInterval(SC.hInt); window.removeEventListener('resize', SC.rs);
+    if (!SC) return; SC.alive = false; cancelAnimationFrame(SC.raf); clearInterval(SC.hInt); window.removeEventListener('resize', SC.rs); window.removeEventListener('orientationchange', SC.rs); document.removeEventListener('visibilitychange', SC.vis);
     if (SC.stream) SC.stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
     keepAwake(false); SC = null;
   };
 }
-async function startCam() {
-  const sc = SC; if (!sc) return; $('#scFail').hidden = true;
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { camFail('Live in-page camera is blocked here (browsers require an https:// page for it). Tap Open camera below — your phone camera works right now, and every scan tool runs on the photo.'); return; }
-  try {
-    const st = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 1280}, height: {ideal: 720}}, audio: false});
-    if (!SC || SC !== sc || !sc.alive) { st.getTracks().forEach(t => t.stop()); return; }
-    sc.stream = st; sc.vid.srcObject = st; try { await sc.vid.play(); } catch (e) {}
-    sc.track = st.getVideoTracks()[0];
-    try { const caps = sc.track.getCapabilities ? sc.track.getCapabilities() : {}; sc.torchOK = !!caps.torch; } catch (e) { sc.torchOK = false; }
-    const tb = $('#scTorchB'); if (tb) tb.style.opacity = sc.torchOK ? '1' : '.45';
-  } catch (e) {
-    camFail(e && e.name === 'NotAllowedError' ? 'Camera permission was denied for live view. Allow camera access for this page in browser settings and tap Try live camera again — or tap Open camera below to scan with your phone camera now.' : e && e.name === 'NotFoundError' ? 'No camera found on this device.' : 'Live camera unavailable here: ' + ((e && (e.message || e.name)) || 'unknown error') + '. Tap Open camera below to scan with your phone camera now.');
+const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|Messenger|LinkedInApp|Snapchat|Line\/|MicroMessenger|TikTok|Pinterest|GSA\//i.test(navigator.userAgent || '');
+function camStatus(t) { if (SC) { SC.status = t; scMsg(); } }
+async function startCam(devId) {
+  const sc = SC; if (!sc) return; $('#scFail').hidden = true; const tap = $('#scTap'); if (tap) tap.remove();
+  if (sc.stream) { sc.stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); sc.stream = null; sc.track = null; }
+  if (window.isSecureContext === false) { camFail('This page was not opened from a secure https:// address, so the browser blocks the live camera.', 'insecure'); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { camFail(IN_APP ? 'This in-app browser (Facebook / Instagram / Messenger etc.) blocks the live camera.' : 'This browser does not give web pages live camera access.', IN_APP ? 'inapp' : 'nogum'); return; }
+  camStatus('Starting live camera — tap Allow if your phone asks');
+  const tries = devId ? [{video: {deviceId: {exact: devId}, width: {ideal: 1280}, height: {ideal: 720}}, audio: false}]
+    : [{video: {facingMode: {ideal: 'environment'}, width: {ideal: 1280}, height: {ideal: 720}}, audio: false}, {video: {facingMode: 'environment'}, audio: false}, {video: true, audio: false}];
+  let st = null, err = null;
+  for (const c of tries) {
+    try { st = await navigator.mediaDevices.getUserMedia(c); break; }
+    catch (e) { err = e; if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) break; }
   }
+  if (!SC || SC !== sc || !sc.alive) { if (st) st.getTracks().forEach(t => t.stop()); return; }
+  if (!st) {
+    const n = err && err.name;
+    camFail(n === 'NotAllowedError' || n === 'SecurityError' ? 'Camera permission was blocked for this page.' : n === 'NotFoundError' || n === 'OverconstrainedError' ? 'No usable camera was found on this device.' : n === 'NotReadableError' || n === 'AbortError' ? 'The camera is busy — another app (camera, video call, Meta AI) may be using it.' : 'Live camera could not start: ' + ((err && (err.message || n)) || 'unknown error'), n === 'NotAllowedError' || n === 'SecurityError' ? 'denied' : 'other');
+    return;
+  }
+  sc.stream = st; sc.track = st.getVideoTracks()[0]; sc.devId = devId || ((sc.track.getSettings && sc.track.getSettings().deviceId) || '');
+  const v = sc.vid; v.muted = true; v.setAttribute('muted', ''); v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+  v.srcObject = st; v.style.visibility = sc.frozen ? 'hidden' : 'visible';
+  try { await v.play(); camStatus(''); }
+  catch (e) {
+    camStatus('');
+    const b = document.createElement('button'); b.id = 'scTap'; b.className = 'btn big ok camtap'; b.textContent = 'Tap to start live view';
+    b.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); v.play().then(() => b.remove()).catch(() => toast('Could not start video — tap Try live camera', 'amb')); });
+    $('#scan').appendChild(b);
+  }
+  sc.track.addEventListener('ended', () => { if (SC === sc && sc.alive && !document.hidden) camStatus('Camera stopped — tap Freeze/Live or reopen Camera scan'); });
+  try { const caps = sc.track.getCapabilities ? sc.track.getCapabilities() : {}; sc.torchOK = !!caps.torch; } catch (e) { sc.torchOK = false; }
+  sc.torch = false; const tb = $('#scTorchB'); if (tb) { tb.style.opacity = sc.torchOK ? '1' : '.45'; tb.classList.remove('on'); }
+  try {
+    const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
+    if (SC === sc) { sc.devs = devs; const lb = $('#scLensB'); if (lb) lb.hidden = devs.length < 2; }
+  } catch (e) {}
 }
-function camFail(msg) {
-  const f = $('#scFail'); if (!f) return; f.hidden = false;
-  f.innerHTML = `<div class="card warn" style="max-width:560px;margin:0 auto"><h3>Scan with your camera</h3><p>${esc(msg)}</p>
-<p class="small mut">Take a photo with the phone camera and every scan tool works on it — anomaly checks, pin findings, teach-count fasteners, redact. Live HUD view needs the app opened from an https:// address.</p>
-<div class="row"><button class="btn big ok" data-a="scUsePhoto">&#128247; Open camera</button><button class="btn" data-a="scRetry">Try live camera</button></div>
-<div class="row"><button class="btn cy" data-a="scToDemo">Open 3D Demo instead</button><button class="btn ghost" data-a="scClose">Back to inspection</button></div></div>`;
+A.scLens = () => {
+  if (!SC || !SC.devs || SC.devs.length < 2) return; const ds = SC.devs; let i = ds.findIndex(d => d.deviceId === SC.devId);
+  const nx = ds[(i + 1) % ds.length]; toast('Switching lens' + (nx.label ? ': ' + nx.label : '')); startCam(nx.deviceId);
+};
+function camFail(msg, kind) {
+  const f = $('#scFail'); if (!f) return; f.hidden = false; camStatus('');
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+  const tips = kind === 'insecure' ? ['Open the app from its https:// link (your GitHub Pages address), not from a saved file.']
+    : kind === 'inapp' ? ['Tap the ⋯ / share menu and choose <b>Open in Safari</b> or <b>Open in Chrome</b>, then tap Camera scan again.']
+    : kind === 'denied' ? (ios ? ['Tap <b>aA</b> in the Safari address bar → <b>Website Settings</b> → Camera → <b>Allow</b>.', 'Or iPhone Settings → Safari → Camera → Allow (Chrome on iPhone: Settings → Chrome → Camera on).', 'Then tap <b>Try live camera again</b>.']
+      : ['Tap the lock / tune icon in the address bar → <b>Permissions</b> → Camera → <b>Allow</b>.', 'Then tap <b>Try live camera again</b>.'])
+    : ['Close other apps that use the camera, then tap <b>Try live camera again</b>.'];
+  f.innerHTML = `<div class="card warn" style="max-width:560px;margin:0 auto"><h3>Live camera view not available</h3><p>${esc(msg)}</p>
+<ol class="camtips">${tips.map(t => '<li>' + t + '</li>').join('')}</ol>
+<button class="btn big ok" data-a="scRetry">&#128247; Try live camera again</button>
+<p class="small mut" style="margin:12px 0 6px">Fallback only if live view still won't open: take one still photo — the scan tools (anomaly checks, pin findings, teach-count, redact) work on it.</p>
+<div class="row"><button class="btn" data-a="scUsePhoto">Use a still photo (fallback)</button><button class="btn cy" data-a="scToDemo">Open 3D Demo</button></div>
+<div class="row"><button class="btn ghost" data-a="scClose">Back to inspection</button></div></div>`;
 }
 A.scRetry = () => startCam();
 A.scToDemo = () => go('demo');
@@ -1246,7 +1285,7 @@ function scHeurTick() {
   SC.light = h.mean < 45 ? 'Too dark — turn on the torch or a clip-on light' : h.glare > 0.12 ? 'Glare — angle the light or step to one side' : '';
   scMsg();
 }
-function scMsg() { const m = $('#scMsg'); if (!m || !SC) return; m.textContent = SC.frozen ? '' : SC.light; }
+function scMsg() { const m = $('#scMsg'); if (!m || !SC) return; m.textContent = SC.frozen ? '' : (SC.status || SC.light || ''); }
 function scReadout() {
   if (!SC) return; const f = $('#scFps'); if (f) f.textContent = 'HUD ' + Math.round(SC.fps) + ' fps · DET ' + (SC.cocoOn ? SC.detRate.toFixed(1) + '/s' : 'off') + ' · HEUR ' + (SC.heurOn ? 'on' : 'off');
   const m = $('#scMode'); if (m) m.textContent = SC.cocoOn ? 'Generic detection — not trained on your gear yet' : 'Heuristic checks only — not a trained model';
@@ -1265,13 +1304,13 @@ function scFreeze(fromCanvas) {
 }
 A.scPrivOk = () => { const r = Reports.get(SC ? SC.rid : ''); if (r) { r.privacyAck = true; Reports.put(r); } closeSheet(true); };
 A.scFreeze = () => scFreeze();
-A.scResume = () => { if (!SC) return; SC.frozen = null; SC.teach = null; SC.vid.style.visibility = 'visible'; if (!SC.stream) camFail('Live camera is not running.'); scBot(); scMsg(); };
+A.scResume = () => { if (!SC) return; SC.frozen = null; SC.teach = null; SC.vid.style.visibility = 'visible'; if (!SC.stream || !SC.track || SC.track.readyState === 'ended') startCam(); else if (SC.vid.paused) SC.vid.play().catch(() => {}); scBot(); scMsg(); };
 A.scMode = el => { if (!SC) return; SC.mode = el.dataset.v; if (SC.mode === 'teach' && !SC.teach) teachInit(); scBot(); };
 A.scDone = () => navBack();
 function scBot() {
   if (!SC) return; const b = $('#scBot'), t = $('#scTool');
   if (!SC.frozen) {
-    b.innerHTML = '<button class="btn ok" data-a="scFreeze">&#9632; Freeze &amp; inspect</button><button class="btn" data-a="scUsePhoto">&#128247; Camera</button><button class="btn" data-a="scDone">Done</button>';
+    b.innerHTML = '<button class="btn ok" data-a="scFreeze" style="flex:2">&#9632; Freeze &amp; inspect</button><button class="btn" data-a="scDone">Done</button>';
     t.innerHTML = ''; return;
   }
   b.innerHTML = ['pin', 'teach', 'redact'].map(m => `<button class="btn ${SC.mode === m ? 'amb' : ''}" data-a="scMode" data-v="${m}">${m === 'pin' ? 'Pin finding' : m === 'teach' ? 'Teach count' : 'Redact'}</button>`).join('') + '<button class="btn ok" data-a="scResume">&#9654; Live</button>';
@@ -1283,10 +1322,9 @@ function scTool() {
   if (SC.mode === 'pin') { t.innerHTML = '<div class="small"><b class="okc">PIN FINDING</b> — tap the exact spot to drop a pin and log a finding. Tapping inside a heuristic or teach box pre-fills the type. ' + (SC.pins.length ? '<span class="chip ok">' + SC.pins.length + ' pinned on this frame</span>' : '') + '</div>'; return; }
   if (SC.mode === 'redact') { t.innerHTML = '<div class="small"><b class="ambc">REDACT</b> — drag boxes over serials, site names or people. Applied to every finding photo you save from this frame.</div><div class="row"><button class="btn sm" data-a="scRedUndo">Undo</button><button class="btn sm" data-a="scRedClear">Clear all (' + SC.red.length + ')</button></div>'; return; }
   const T = SC.teach; if (!T) { t.innerHTML = ''; return; }
-  t.innerHTML = `<div class="small"><b class="okc">TEACH COUNT</b> — tap 1–3 example fasteners in a row. It counts similar ones and flags gaps. Honest v1: a pattern match on this photo, not a trained model.</div>
-<div class="row" style="align-items:center"><span class="small mut">Fastener size</span>${['S', 'M', 'L'].map(s => `<button class="btn sm ${T.size === s ? 'amb' : ''}" data-a="teachSize" data-v="${s}">${s}</button>`).join('')}</div>
-<label class="small" style="margin:4px 0">Match strictness <span class="mono">${T.thr.toFixed(2)}</span></label><input type="range" min="0.45" max="0.9" step="0.01" value="${T.thr}" data-ch="teachThr">
-<div class="row" style="align-items:center"><input type="number" inputmode="numeric" placeholder="Expected count (optional)" value="${esc(T.expected)}" data-ch="teachExp" style="flex:1;min-height:44px"><button class="btn sm" data-a="teachClear">Clear</button></div>
+  t.innerHTML = `<div class="small"><b class="okc">TEACH COUNT</b> — tap 1–3 example fasteners in a row. Pattern match on this frame, not a trained model.</div>
+<div class="seg" style="grid-template-columns:auto 1fr 1fr 1fr;align-items:center;margin:6px 0"><span class="small mut" style="padding-right:4px">Size</span>${['S', 'M', 'L'].map(s => `<button class="${T.size === s ? 'on amb' : ''}" style="min-height:40px" data-a="teachSize" data-v="${s}">${s}</button>`).join('')}</div>
+<div style="display:grid;grid-template-columns:1.3fr 1fr auto;gap:6px;align-items:center"><label class="small" style="margin:0">Strictness <span class="mono">${T.thr.toFixed(2)}</span><input type="range" min="0.45" max="0.9" step="0.01" value="${T.thr}" data-ch="teachThr"></label><input type="number" inputmode="numeric" placeholder="Expected #" value="${esc(T.expected)}" data-ch="teachExp" style="min-height:42px"><button class="btn sm" style="min-width:0" data-a="teachClear">Clear</button></div>
 <div class="mono small ${T.gaps.length ? 'redc' : 'okc'}" style="margin:6px 0">${esc(T.info)}</div>
 ${T.gaps.map((g, i) => `<button class="btn sm red" data-a="teachGap" data-i="${i}">Log gap ${i + 1} as finding</button>`).join(' ')}`;
 }
@@ -1371,7 +1409,7 @@ function scDraw() {
   hudBrackets(c, ox + 6 * d, oy + 6 * d, sw * s - 12 * d, sh * s - 12 * d, 34 * d, 'rgba(48,224,122,.85)', 2.5 * d);
   if (!fr) { const sl = oy + ((now / 2600) % 1) * sh * s; const g = c.createLinearGradient(0, sl - 50 * d, 0, sl); g.addColorStop(0, 'rgba(48,224,122,0)'); g.addColorStop(1, 'rgba(48,224,122,.16)'); c.fillStyle = g; c.fillRect(ox, sl - 50 * d, sw * s, 50 * d); c.fillStyle = 'rgba(48,224,122,.6)'; c.fillRect(ox, sl, sw * s, 1.5 * d); }
   else { hudTag(c, ox + 10 * d, oy + 30 * d, 'FROZEN FRAME · ' + SC.mode.toUpperCase(), HC.amb, d); }
-  (fr ? SC.heurF : SC.heur).forEach(h => { const [x, y] = V(h.x, h.y); c.setLineDash([6 * d, 4 * d]); hudBrackets(c, x, y, h.w * s, h.h * s, 10 * d, HC.amb, 2 * d); c.setLineDash([]); hudTag(c, x, y, 'HEURISTIC · ' + HEUR_LBL[h.k][0] + ' · ' + h.z.toFixed(1), HC.amb, d); });
+  (fr ? SC.heurF : SC.heur).forEach(h => { const [x, y] = V(h.x, h.y); c.setLineDash([6 * d, 4 * d]); hudBrackets(c, x, y, h.w * s, h.h * s, 10 * d, HC.amb, 2 * d); c.setLineDash([]); hudTag(c, x, y, 'HEUR · ' + HEUR_LBL[h.k][0] + ' · ' + h.z.toFixed(1), HC.amb, d); });
   if (SC.cocoOn) (fr ? SC.cocoF : SC.coco).forEach(o => { const [x, y] = V(o.bbox[0], o.bbox[1]); const lb = cocoLabel(o.class); hudBrackets(c, x, y, o.bbox[2] * s, o.bbox[3] * s, 14 * d, HC[lb[1]], 2.5 * d); hudTag(c, x, y, lb[0] + ' ' + Math.round(o.score * 100) + '%', HC[lb[1]], d); });
   const T = SC.teach;
   if (fr && T) {
@@ -1803,7 +1841,7 @@ function drawLed(p) {
   const on = !p.blink || ((DM.time * p.blink[0] + p.blink[1]) % 1) < p.blink[2];
   const r = Math.max(0.8, p.r * FL / q[2]), c = C3, d = q[2];
   c.fillStyle = on ? emitF(p.col, d) : rgbF([p.col[0] * 0.2, p.col[1] * 0.2, p.col[2] * 0.2], 1, d); c.beginPath(); c.arc(q[0], q[1], r, 0, 6.283); c.fill();
-  if (on && r < 30) { c.globalCompositeOperation = 'lighter'; c.fillStyle = 'rgba(' + p.col.join(',') + ',.16)'; c.beginPath(); c.arc(q[0], q[1], r * 3.2, 0, 6.283); c.fill(); c.globalCompositeOperation = 'source-over'; }
+  if (on && r < 30 && !DM.lite) { c.fillStyle = 'rgba(' + p.col.join(',') + ',.14)'; c.beginPath(); c.arc(q[0], q[1], r * 3.2, 0, 6.283); c.fill(); }
 }
 function drawPrim(p) {
   switch (p.k) {
@@ -1837,7 +1875,7 @@ function drawRoom(sc) {
   for (let x = r.x0; x < r.x1 - 1e-6; x += CT) { const x1 = Math.min(x + CT, r.x1); for (let z = r.z0; z < r.z1 - 1e-6; z += CT) { const z1 = Math.min(z + CT, r.z1), ctr = [(x + x1) / 2, h, (z + z1) / 2], d = d3(ctr); fillPoly([[x, h, z1], [x1, h, z1], [x1, h, z], [x, h, z]], rgbF(cc, shadeL(DNV, d) + 0.1, d), rgbF([cc[0] * 0.6, cc[1] * 0.6, cc[2] * 0.6], 1, d), DM.dpr); } }
   sc.floorD.forEach(drawPrim);
   c.globalCompositeOperation = 'lighter';
-  for (const L of sc.lights) {
+  if (!DM.lite) for (const L of sc.lights) {
     const T2 = planeT([L.x, 0.006, L.z], [1,0,0], [0,0,-1], 1.5); if (!T2) continue;
     c.save(); c.setTransform(T2[0], T2[1], T2[2], T2[3], T2[4], T2[5]); const g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, 'rgba(255,255,250,.07)'); g.addColorStop(1, 'rgba(255,255,250,0)'); c.fillStyle = g; c.fillRect(-1, -1, 2, 2); c.restore();
   }
@@ -1871,8 +1909,8 @@ function demoMount() {
     joy:{x:0, y:0, id:null}, hold:0, keys:{}, pinch:0, ptrs:new Map(), pinchD:0, tour:{on:false, item:null, pause:0, stuck:0, skip:new Set()},
     time:0, last:0, fps:0, fc:0, ft:0, uiT:0, flash:0, started:false, finished:false, t0:0, snapQ:[], guide:null, guideT:0, checked:0, okc:0, nogo:0, retR:100, scanMax:0, scanning:0, tooFar:false, lastInput:0};
   C3 = cv.getContext('2d', {alpha:false});
-  const rs = () => { if (!DM) return; let b = cv.getBoundingClientRect(); if (b.width < 10 || b.height < 10) b = {width: window.innerWidth || 390, height: Math.max(320, (window.innerHeight || 700) - 60)}; let dpr = Math.min(window.devicePixelRatio || 1, 1.5); if (b.width * b.height * dpr * dpr > 1600000) dpr = Math.sqrt(1600000 / (b.width * b.height)); DM.dpr = dpr; cv.width = Math.max(2, Math.round(b.width * dpr)); cv.height = Math.max(2, Math.round(b.height * dpr)); DM.W = cv.width; DM.H = cv.height; DM.vig = null; };
-  rs(); DM.rs = rs; window.addEventListener('resize', rs);
+  const rs = () => { if (!DM) return; let b = cv.getBoundingClientRect(); if (b.width < 10 || b.height < 10) b = {width: window.innerWidth || 390, height: Math.max(320, (window.innerHeight || 700) - 60)}; let dpr = Math.min(window.devicePixelRatio || 1, 1.5) * (DM.q || 1); if (b.width * b.height * dpr * dpr > 1600000) dpr = Math.sqrt(1600000 / (b.width * b.height)); DM.dpr = dpr; cv.width = Math.max(2, Math.round(b.width * dpr)); cv.height = Math.max(2, Math.round(b.height * dpr)); DM.W = cv.width; DM.H = cv.height; DM.vig = null; };
+  rs(); DM.rs = rs; window.addEventListener('resize', rs); window.addEventListener('orientationchange', rs);
   dmLoad(Store.get('demoScene', 'swgr'));
   // drag-to-look + pinch-to-move
   cv.addEventListener('pointerdown', e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (er) {} DM.ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY}); dmUser(); if (DM.ptrs.size === 2) DM.pinchD = pinchDist(); });
@@ -1900,7 +1938,7 @@ function demoMount() {
   requestAnimationFrame(rs); setTimeout(rs, 350); DM.raf = requestAnimationFrame(dmFrame); dmIntro(); keepAwake(true); dmBtns();
   return () => {
     if (!DM) return; DM.alive = false; cancelAnimationFrame(DM.raf); dmStopSensors(true);
-    window.removeEventListener('resize', DM.rs); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku);
+    window.removeEventListener('resize', DM.rs); window.removeEventListener('orientationchange', DM.rs); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku);
     keepAwake(false); DM = null;
   };
 }
@@ -1909,7 +1947,9 @@ function clampPitchOff() { const base = DM.sens.on && DM.sens.ok ? DM.sens.pitch
 function dmUser() { DM.lastInput = DM.time; if (DM.tour.on) dmStopTour('Manual control — auto-tour stopped'); }
 function dmLoad(id) {
   if (!SCENES[id]) id = 'swgr'; Store.set('demoScene', id);
-  const sc = SCENES[id](); DM.sc = sc; sc.sorted = sc.clusters.slice();
+  let sc;
+  try { sc = SCENES[id](); } catch (e) { console.error(e); toast('Scene "' + id + '" failed to build (' + e.message + ') — loading Switchgear', 'red'); if (id === 'swgr') throw e; return dmLoad('swgr'); }
+  DM.sc = sc; sc.sorted = sc.clusters.slice(); DM.err = 0; DM.errShown = false; DM.errMsg = '';
   sc.objectives.forEach(o => {
     const its = sc.items.filter(i => i.grp === o.g); let x = 0, z = 0, nx = 0, nz = 0;
     its.forEach(i => { x += i.p[0]; z += i.p[2]; nx += i.n[0]; nz += i.n[2]; }); x /= its.length; z /= its.length;
@@ -1935,6 +1975,7 @@ function oriProcess(e, abs) {
   const fx = -m13, fy = -m23, fz = -m33;               // rear-camera look direction in earth frame
   const yaw = Math.atan2(fx, fy), pitch = Math.asin(clamp(fz, -1, 1));
   const th = scrAngle() * D2R, rz = Math.cos(th) * m31 - Math.sin(th) * m32;  // how much screen-right points up (roll)
+  if (!isFinite(yaw) || !isFinite(pitch) || !isFinite(rz)) return;
   const S = DM.sens;
   if (!S.ok) { S.yaw = yaw; S.pitch = pitch; S.roll = rz; S.ok = true; if (S.cal) { S.cal = false; dmRecenter(true, true); } }
   else { S.yaw += angD(yaw, S.yaw) * 0.5; S.pitch += (pitch - S.pitch) * 0.5; S.roll += (rz - S.roll) * 0.3; }
@@ -1966,13 +2007,16 @@ A.dmMotion = () => {
   const needI = typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function';
   if (needI) {
     // iOS: must be called directly from the tap
-    DeviceOrientationEvent.requestPermission().then(r => {
-      if (r !== 'granted') throw new Error('denied');
-      if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') return DeviceMotionEvent.requestPermission().catch(() => 'denied');
-    }).then(() => { if (DM) dmStartSensors(); }).catch(() => toast('Motion access not granted — use drag, joystick or auto-tour. (iPhone: allow Motion & Orientation access for this site.)', 'amb'));
+    let pO, pM = Promise.resolve('n/a');
+    try { pO = DeviceOrientationEvent.requestPermission(); } catch (e) { pO = Promise.reject(e); }
+    try { if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') pM = DeviceMotionEvent.requestPermission().catch(() => 'denied'); } catch (e) {}
+    pO.then(r => { if (r !== 'granted') throw new Error('denied'); return pM; })
+      .then(() => { if (DM) dmStartSensors(); })
+      .catch(() => toast('Motion access not granted — use drag, joystick or auto-tour. iPhone: close the tab, reopen the https link and tap Allow; or Settings → Safari → Motion & Orientation Access.', 'amb'));
     return;
   }
   if (typeof DeviceOrientationEvent === 'undefined') { toast('This browser has no motion sensors API — use drag, joystick or auto-tour.', 'amb'); return; }
+  if (window.isSecureContext === false) { toast('Motion sensors need the https:// link — use drag, joystick or auto-tour here.', 'amb'); return; }
   dmStartSensors();
 };
 function dmRecenter(silent, keep) {
@@ -2026,8 +2070,17 @@ function dmControls(dt) {
   DM.lean.x += (lt - DM.lean.x) * Math.min(1, dt * 6);
   const sw = DM.sway; sw.v += (-38 * sw.x - 7 * sw.v) * dt; sw.x = clamp(sw.x + sw.v * dt, -0.15, 0.15);
 }
+function dmSane() {
+  const sc = DM.sc, c = DM.cam;
+  if (!isFinite(c.x) || !isFinite(c.z) || !isFinite(c.y)) { DM.cam = {x: sc.start.x, y: 1.6, z: sc.start.z}; }
+  if (!isFinite(DM.yaw) || !isFinite(DM.tYaw)) { DM.yaw = DM.tYaw = sc.start.yaw; }
+  if (!isFinite(DM.pitch) || !isFinite(DM.tPitch)) { DM.pitch = DM.tPitch = -0.12; }
+  if (!isFinite(DM.yawOff)) DM.yawOff = DM.yaw; if (!isFinite(DM.pitchOff)) DM.pitchOff = 0;
+  if (!isFinite(DM.lean.x)) DM.lean.x = 0; if (!isFinite(DM.sway.x) || !isFinite(DM.sway.v)) { DM.sway.x = 0; DM.sway.v = 0; }
+  if (!isFinite(DM.joy.x) || !isFinite(DM.joy.y)) DM.joy = {x:0, y:0, id:null}; if (!isFinite(DM.pinch)) DM.pinch = 0;
+}
 function dmCamera() {
-  HX = DM.W / 2; HY = DM.H / 2; FL = Math.hypot(DM.W, DM.H) / 2 / Math.tan(46 * D2R);
+  dmSane(); HX = DM.W / 2; HY = DM.H / 2; FL = Math.hypot(DM.W, DM.H) / 2 / Math.tan(46 * D2R);
   const lat = DM.lean.x + DM.sway.x; Cy = Math.cos(DM.yaw); Sy = Math.sin(DM.yaw); Cp = Math.cos(DM.pitch); Sp = Math.sin(DM.pitch);
   Ex = DM.cam.x + Cy * lat; Ey = DM.cam.y; Ez = DM.cam.z - Sy * lat; Fx = Sy * Cp; Fy = Sp; Fz = Cy * Cp;
 }
@@ -2129,13 +2182,13 @@ function dmUI() {
   $('#dmObj').textContent = DM.finished ? 'Debrief ready' : o ? '▶ ' + o.t + '  (' + sc.items.filter(i => i.grp === o.g && i.inspected).length + '/' + o.n + ')' : '✓ All checkpoints done — tap Finish';
   const S = DM.sens, mode = DM.tour.on ? 'AUTO-TOUR' : S.on && S.ok ? 'MOTION' : S.on ? 'WAITING FOR SENSORS' : 'TOUCH';
   const hdg = S.on && S.ok ? Math.round(S.hdg) + '°' + (S.abs ? '' : ' rel') : Math.round(((DM.yaw / D2R) % 360 + 360) % 360) + '° sim';
-  $('#dmRead').textContent = Math.round(DM.fps) + ' fps · ' + mode + ' · HDG ' + hdg + ' · PITCH ' + Math.round(DM.pitch / D2R) + '° · LEAN ' + Math.round((DM.lean.x + DM.sway.x) * 100) + ' cm · ' + sc.short.toUpperCase() + ' · SIMULATED';
+  $('#dmRead').textContent = 'SIM · ' + Math.round(DM.fps) + ' fps · ' + mode + ' · HDG ' + hdg + ' · P ' + Math.round(DM.pitch / D2R) + '° · LEAN ' + Math.round((DM.lean.x + DM.sway.x) * 100) + 'cm · RES ' + Math.round((DM.q || 1) * 100) + '%' + (DM.lite ? ' LITE' : '');
   const m = $('#dmMsg'); let msg = '';
   if (DM.started && !DM.finished) {
     if (DM.tooFar) msg = 'MOVE CLOSER — too far to resolve detail (max ' + sc.range.toFixed(1) + ' m). Use the joystick or hold ▲';
     else if (!DM.tour.on && !S.on && DM.time - DM.lastInput > 6 && DM.checked === 0) msg = 'Drag to look · joystick / hold ▲ to move · or tap Motion / Auto-tour';
   }
-  m.textContent = msg;
+  m.textContent = DM.errMsg || msg;
 }
 function dmBtns() {
   if (!DM) return; const mb = $('#dmMotionB'), tb = $('#dmTourB');
@@ -2146,7 +2199,19 @@ function dmFrame(ts) {
   if (!DM || !DM.alive) return; DM.raf = requestAnimationFrame(dmFrame);
   const now = ts / 1000; let dt = DM.last ? now - DM.last : 0.016; DM.last = now; if (dt > 0.1) dt = 0.1; if (dt < 0) dt = 0.016; DM.time += dt;
   DM.fc++; if (now - DM.ft > 0.5) { DM.fps = DM.fc / (now - DM.ft); DM.fc = 0; DM.ft = now; }
-  try { dmControls(dt); dmCamera(); dmDraw(); dmGame(dt); dmHUD(); } catch (e) { if (!DM.errShown) { DM.errShown = true; console.error(e); const m = $('#dmMsg'); if (m) m.textContent = 'Scene error: ' + e.message + ' — tap More, then Restart scene or Change scene.'; } }
+  try { dmControls(dt); dmCamera(); dmDraw(); dmGame(dt); dmHUD(); }
+  catch (e) {
+    DM.err = (DM.err || 0) + 1; console.error(e);
+    try { C3.setTransform(1, 0, 0, 1, 0, 0); C3.globalCompositeOperation = 'source-over'; C3.globalAlpha = 1; C3.setLineDash([]); } catch (e2) {}
+    if (DM.err === 3) DM.lite = true;
+    if (!DM.errShown && DM.err > 5) { DM.errShown = true; const m = $('#dmMsg'); DM.errMsg = 'Scene error: ' + e.message + ' — switched to safe mode. Tap More → Restart scene.'; if (m) m.textContent = DM.errMsg; }
+  }
+  // adaptive quality: drop render resolution if the phone can't keep up (keeps touch responsive)
+  DM.qT = (DM.qT || 0) + dt; DM.qN = (DM.qN || 0) + 1;
+  if (DM.qT > 2) {
+    const fps = DM.qN / DM.qT; DM.qT = 0; DM.qN = 0;
+    if (fps < 24 && DM.started) { if ((DM.q || 1) > 0.56) { DM.q = Math.max(0.55, (DM.q || 1) * 0.8); DM.rs(); } else DM.lite = true; }
+  }
   DM.uiT -= dt; if (DM.uiT <= 0) { DM.uiT = 0.2; dmUI(); }
 }
 /* overlays */
@@ -2965,7 +3030,7 @@ function jobRepHTML(r) {
 <div class="card"><h3>Summary</h3><div class="stats"><div class="stat"><b class="okc">${c.done}</b><small>steps done</small></div><div class="stat"><b class="ambc">${c.skip}</b><small>skipped</small></div><div class="stat"><b class="redc">${c.esc}</b><small>escalated</small></div><div class="stat"><b>${S2.length - c.done - c.skip - c.esc}</b><small>not reached</small></div><div class="stat"><b>${ph}</b><small>photos</small></div><div class="stat"><b class="${stops ? 'redc' : ''}">${stops}</b><small>safety stops</small></div></div></div>
 <div class="card"><h3>Safety gates & isolation log</h3>${(r.gates || []).length ? `<div class="tblwrap"><table class="tbl"><tr><th>Time</th><th>Gate</th><th>Step</th><th>Result</th><th>Details</th></tr>${r.gates.map(g => `<tr><td class="mono">${esc(fmtT(g.t))}</td><td>${esc(g.type)}</td><td>${(g.step || 0) + 1}</td><td class="mono ${g.result === 'STOP' ? 'redc' : g.result === 'pass' ? 'okc' : ''}">${esc(g.result)}</td><td class="small">${esc(g.q || g.note || Object.entries(g.inp || {}).filter(e => e[1]).map(e => e[0] + ': ' + e[1]).join(' · '))}</td></tr>`).join('')}</table></div>` : '<p class="mut">No gated steps were reached.</p>'}</div>
 ${(r.esc || []).length ? `<div class="card stop"><h3>Escalations</h3>${r.esc.map(e => `<div class="note">• ${esc(fmtT(e.t))} · step ${e.step + 1}: ${esc(e.note)}</div>`).join('')}</div>` : ''}
-<div class="card"><h3>Steps</h3>${S2.map((s, i) => `<div class="ck"><b>${i + 1}. ${esc(s.title)}</b><div class="row" style="margin:4px 0;gap:5px">${lvlBadge(s.lvl)}${stepChip(s.st) || '<span class="chip">Not reached</span>'}${s.qp ? '<span class="badge qp">Qualified only</span>' : ''}${s.t ? `<span class="chip">${esc(fmtT(s.t))}</span>` : ''}</div>
+<div class="card"><h3>Steps</h3>${S2.map((s, i) => `<div class="ck"><b>${i + 1}. ${esc(s.title)}</b><div class="row" style="margin:4px 0;gap:5px">${lvlBadge(s.lvl)}${stepStatusChip(s.st) || '<span class="chip">Not reached</span>'}${s.qp ? '<span class="badge qp">Qualified only</span>' : ''}${s.t ? `<span class="chip">${esc(fmtT(s.t))}</span>` : ''}</div>
 ${fmtVals(s).map(x => `<div class="note mono" style="font-size:12.5px">${esc(x)}</div>`).join('')}${s.reason ? `<div class="note ambc">Skip reason: ${esc(s.reason)}</div>` : ''}${s.note ? `<div class="note">Note: ${esc(s.note)}</div>` : ''}${s.hold && s.hold.ok ? `<div class="note cyc">Hold point released by ${esc(s.hold.name)} · ${esc(fmtT(s.hold.t))}</div>` : (s.holdText ? `<div class="note ambc">Hold point not released: ${esc(s.holdText)}</div>` : '')}
 ${(s.photos || []).length ? `<div class="thumbs">${s.photos.map(id => `<div class="thumb" style="width:120px;height:90px"><img data-photo="${esc(id)}" alt="step photo"></div>`).join('')}</div><div class="row noprint">${s.photos.map((id, k) => `<button class="btn sm" data-a="repRedact" data-p="${esc(id)}">Blur photo ${k + 1}</button>`).join('')}</div>` : ''}</div>`).join('')}</div>
 <div class="card"><h3>Tools & PPE ticked at start</h3><p class="small"><b>Tools:</b> ${esc((r.tools || []).join(' · ') || 'none ticked')}</p><p class="small"><b>PPE:</b> ${esc((r.ppe || []).join(' · ') || 'none ticked')}</p></div>
@@ -3023,7 +3088,7 @@ A.repDel = async el => {
 (function boot() {
   const homeHtml = SCREENS.home.html;
   SCREENS.home.html = function () {
-    const warn = window.isSecureContext === false ? '<div class="card warn"><b>Camera &amp; motion need HTTPS.</b><p class="small mut" style="margin:6px 0 0">This page isn’t in a secure context, so the browser may block the camera and motion sensors. Everything else works. Host the file on any https:// address (or open it from your phone’s Files app in Chrome) to unlock them. Demo Mode still works with drag, joystick and auto-tour.</p></div>' : '';
+    const warn = window.isSecureContext === false ? '<div class="card warn"><b>Live camera &amp; motion need the https:// link.</b><p class="small mut" style="margin:6px 0 0">This copy isn\u2019t opened from a secure https:// address, so the phone blocks the live camera and motion sensors. Open the app from its GitHub Pages https:// link in Safari or Chrome (not a saved file or an in-app browser). Everything else here works.</p></div>' : '';
     return warn + homeHtml.call(this);
   };
   window.addEventListener('error', e => { if (e && e.message && !/ResizeObserver|Script error/.test(e.message)) toast('Error: ' + e.message, 'red'); });
